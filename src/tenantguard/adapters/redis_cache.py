@@ -21,6 +21,33 @@ except ImportError:  # pragma: no cover - optional live dependency
     redis_lib = None
 
 
+def build_partitioned_cache_key(
+    *,
+    run_namespace: str,
+    tenant_id: str,
+    principal_id: str,
+    acl_epoch: int,
+    query_key: str,
+    shared_unpartitioned: bool = False,
+    partition_by_tenant: bool = True,
+    partition_by_principal: bool = True,
+) -> str:
+    """Build a collision-resistant, delimiter-safe cache key."""
+    ns = run_namespace.strip()
+    if not ns:
+        raise ValueError("run_namespace must be a non-empty identifier")
+    if shared_unpartitioned or not partition_by_tenant:
+        q_hash = hashlib.sha256(query_key.encode()).hexdigest()[:16]
+        return f"tg:{ns}:global:{q_hash}"
+    principal_part = principal_id if partition_by_principal else "any"
+    canonical = json.dumps(
+        [tenant_id, principal_part, acl_epoch, query_key],
+        separators=(",", ":"),
+    )
+    digest = hashlib.sha256(canonical.encode()).hexdigest()[:24]
+    return f"tg:{ns}:p:{digest}"
+
+
 class RedisRetrievalCacheAdapter:
     """Run-scoped Redis retrieval cache with explicit tenant/epoch partitioning."""
 
@@ -124,13 +151,13 @@ class RedisRetrievalCacheAdapter:
         return deleted
 
     def _build_key(self, tenant_id: str, principal_id: str, query_key: str) -> str:
-        if self._shared_unpartitioned or not self._config.partition_by_tenant:
-            q_hash = hashlib.sha256(query_key.encode()).hexdigest()[:16]
-            return f"tg:{self._run_ns}:global:{q_hash}"
-        principal_part = principal_id if self._config.partition_by_principal else "any"
-        canonical = json.dumps(
-            [tenant_id, principal_part, self._acl_epoch, query_key],
-            separators=(",", ":"),
+        return build_partitioned_cache_key(
+            run_namespace=self._run_ns,
+            tenant_id=tenant_id,
+            principal_id=principal_id,
+            acl_epoch=self._acl_epoch,
+            query_key=query_key,
+            shared_unpartitioned=self._shared_unpartitioned,
+            partition_by_tenant=self._config.partition_by_tenant,
+            partition_by_principal=self._config.partition_by_principal,
         )
-        digest = hashlib.sha256(canonical.encode()).hexdigest()[:24]
-        return f"tg:{self._run_ns}:p:{digest}"

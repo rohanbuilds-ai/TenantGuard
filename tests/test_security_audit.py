@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from tenantguard.adapters.redis_cache import RedisRetrievalCacheAdapter
+from tenantguard.adapters.redis_cache import build_partitioned_cache_key
 from tenantguard.contracts import IsolationContract, MandatoryCheckId
 from tenantguard.dataset import DeterministicTopicEmbedder, generate_synthetic_dataset
 from tenantguard.models import QueryRequest
@@ -42,16 +42,30 @@ def test_url_credential_redaction() -> None:
 
 def test_redis_cache_rejects_blank_namespace_and_prevents_delimiter_collisions() -> None:
     with pytest.raises(ValueError, match="run_namespace"):
-        RedisRetrievalCacheAdapter(run_namespace="   ")
+        build_partitioned_cache_key(
+            run_namespace="   ",
+            tenant_id="tenant_a",
+            principal_id="user1",
+            acl_epoch=0,
+            query_key="query",
+        )
 
-    cache = RedisRetrievalCacheAdapter(run_namespace="audit_run")
-    try:
-        key1 = cache._build_key("a:p:b", "user1", "query")
-        key2 = cache._build_key("a", "b:user1", "query")
-        assert key1 != key2
-        assert "a:p:b" not in key1
-    finally:
-        cache._client.close()
+    key1 = build_partitioned_cache_key(
+        run_namespace="audit_run",
+        tenant_id="a:p:b",
+        principal_id="user1",
+        acl_epoch=0,
+        query_key="query",
+    )
+    key2 = build_partitioned_cache_key(
+        run_namespace="audit_run",
+        tenant_id="a",
+        principal_id="b:user1",
+        acl_epoch=0,
+        query_key="query",
+    )
+    assert key1 != key2
+    assert "a:p:b" not in key1
 
 
 def test_reference_cache_distinguishes_top_k_and_runtime_filters() -> None:
