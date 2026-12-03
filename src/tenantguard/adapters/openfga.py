@@ -8,10 +8,14 @@ from typing import Any
 
 from tenantguard.ports import OpenFGAPortConfig, UnsupportedCapabilityError
 
+httpx: Any
+
 try:
-    import httpx
+    import httpx as _httpx
+
+    httpx = _httpx
 except ImportError:  # pragma: no cover - optional live dependency
-    httpx = None  # type: ignore[assignment]
+    httpx = None
 
 
 _AUTHZ_MODEL: dict[str, Any] = {

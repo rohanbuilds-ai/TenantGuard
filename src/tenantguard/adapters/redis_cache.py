@@ -11,10 +11,14 @@ from typing import Any
 from tenantguard.models import RetrievedChunk
 from tenantguard.ports import CachePortConfig, UnsupportedCapabilityError
 
+redis_lib: Any
+
 try:
-    import redis as redis_lib
+    import redis as _redis_lib
+
+    redis_lib = _redis_lib
 except ImportError:  # pragma: no cover - optional live dependency
-    redis_lib = None  # type: ignore[assignment]
+    redis_lib = None
 
 
 class RedisRetrievalCacheAdapter:

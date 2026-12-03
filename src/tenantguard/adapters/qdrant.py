@@ -28,10 +28,14 @@ from tenantguard.ports import (
     UnsupportedCapabilityError,
 )
 
+httpx: Any
+
 try:
-    import httpx
+    import httpx as _httpx
+
+    httpx = _httpx
 except ImportError:  # pragma: no cover - optional live dependency
-    httpx = None  # type: ignore[assignment]
+    httpx = None
 
 
 class LiveFaultConfig(BaseModel):
