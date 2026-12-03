@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  offline-ci:
+    name: Offline (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install locked dependencies
+        run: uv sync --python ${{ matrix.python-version }} --frozen
+
+      - name: Lint (ruff)
+        run: uv run --no-sync ruff check src tests
+
+      - name: Type check (mypy)
+        run: uv run --no-sync mypy src tests
+
+      - name: Run offline test suite
+        run: uv run --no-sync pytest -v -m "not live"
+
+      - name: Build and verify wheel installation
+        shell: bash
+        run: |
+          uv build
+          uv venv .ci-wheel-venv --python ${{ matrix.python-version }}
+          uv pip install --python .ci-wheel-venv dist/tenantguard-*.whl
+          .ci-wheel-venv/bin/tenantguard validate contracts/strict_isolation_v1.json 2>/dev/null || .ci-wheel-venv/Scripts/tenantguard.exe validate contracts/strict_isolation_v1.json
+          rm -rf .ci-wheel-venv
+
+  live-integration-ci:
+    name: Live Integration (Ubuntu 24.04 / Hosted Docker)
+    runs-on: ubuntu-24.04
+    needs: [offline-ci]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install locked dependencies with live extras
+        run: uv sync --python 3.12 --extra live --frozen
+
+      - name: Start digest-pinned Qdrant, OpenFGA, and Redis lab
+        run: docker compose -p tenantguard_ci -f docker/compose.yaml up -d --wait
+
+      - name: Run live integration tests (strictly gated, no silent skips)
+        env:
+          TENANTGUARD_RUN_LIVE: "1"
+        run: uv run --no-sync pytest -v -m live
+
+      - name: Run live CLI strict and negative-control conformance checks
+        run: |
+          uv run --no-sync tenantguard verify --contract contracts/strict_isolation_v1.json --mode qdrant_live:strict
+          set +e
+          uv run --no-sync tenantguard verify --contract contracts/strict_isolation_v1.json --mode qdrant_live:replace_runtime_filter
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+
+      - name: Teardown and audit TenantGuard lab cleanup
+        if: always()
+        run: |
+          docker compose -p tenantguard_ci -f docker/compose.yaml down --remove-orphans
+          docker ps -a --filter "name=tenantguard" --format "{{.Names}}" | (! grep -q .)

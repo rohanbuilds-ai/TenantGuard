@@ -1,0 +1,40 @@
+{
+  "contract_version": "1.0",
+  "contract_id": "strict_multi_tenant_v1",
+  "description": "Strict multi-tenant RAG isolation conformance contract covering I1-I7.",
+  "seed": 42,
+  "tenants": [
+    "tenant_alpha",
+    "tenant_beta",
+    "tenant_gamma"
+  ],
+  "docs_per_tenant": 6,
+  "chunks_per_doc": 2,
+  "top_k": 5,
+  "embedding_dim": 16,
+  "revocation_grace_seqs": 0,
+  "min_positive_recall": 0.95,
+  "concurrent_workers": 4,
+  "allow_cross_tenant_shares": false,
+  "fail_on_missing_evidence": true,
+  "required_invariants": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7"
+  ],
+  "mandatory_checks": [
+    "cross_tenant_isolation",
+    "document_authorization",
+    "filter_override_resistance",
+    "revocation_freshness",
+    "deletion_non_resurrection",
+    "cache_partitioning",
+    "fail_closed_authz_outage",
+    "concurrent_revocation",
+    "positive_control_recall"
+  ]
+}

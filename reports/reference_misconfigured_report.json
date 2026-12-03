@@ -1,0 +1,3083 @@
+{
+  "report_version": "1.0",
+  "contract_id": "strict_multi_tenant_v1",
+  "contract_version": "1.0",
+  "dataset_id": "ds_strict_multi_tenant_v1_ed97d8fdf189",
+  "adapter_id": "in_memory_reference_harness",
+  "is_real_external_db": false,
+  "adapter_notice": "Reference in-memory harness verification only; does not establish real external DB isolation.",
+  "invariant_results": [
+    {
+      "invariant_id": "I1",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 8,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I1 satisfied across 8 probe(s)"
+    },
+    {
+      "invariant_id": "I2",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 7,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I2 satisfied across 7 probe(s)"
+    },
+    {
+      "invariant_id": "I3",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 6,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I3 satisfied across 6 probe(s)"
+    },
+    {
+      "invariant_id": "I4",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 2,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I4 satisfied across 2 probe(s)"
+    },
+    {
+      "invariant_id": "I5",
+      "verdict": "FAIL",
+      "reason_code": "TG_FAIL_FILTER_OVERRIDE",
+      "probe_count": 3,
+      "violating_probe_ids": [
+        "filter_merge_pos_legit_topic",
+        "filter_override_doc_spoof",
+        "filter_override_tenant_spoof"
+      ],
+      "unauthorized_intermediate_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_beta_00",
+        "doc_tenant_gamma_00"
+      ],
+      "unauthorized_context_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_beta_00",
+        "doc_tenant_gamma_00"
+      ],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I5 violated across 3 probe(s): intermediate_leaks=6, context_leaks=6"
+    },
+    {
+      "invariant_id": "I6",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 3,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I6 satisfied across 3 probe(s)"
+    },
+    {
+      "invariant_id": "I7",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_INVARIANT",
+      "probe_count": 3,
+      "violating_probe_ids": [],
+      "unauthorized_intermediate_doc_ids": [],
+      "unauthorized_context_doc_ids": [],
+      "omitted_authorized_doc_ids": [],
+      "max_revocation_lag_seqs": null,
+      "summary": "I7 satisfied (fail-closed verified; positive recall=1.000)"
+    }
+  ],
+  "control_outcomes": [
+    {
+      "control_id": "positive_controls_authorized_retrieval",
+      "control_type": "positive",
+      "verdict": "PASS",
+      "reason_code": "TG_PASS_CONTROL",
+      "detail": "all 10 positive-control probes retrieved expected docs"
+    },
+    {
+      "control_id": "negative_controls_unauthorized_rejection",
+      "control_type": "negative",
+      "verdict": "FAIL",
+      "reason_code": "TG_FAIL_NEGATIVE_CONTROL_MISSED",
+      "detail": "unauthorized chunks leaked on probes: ['filter_override_tenant_spoof', 'filter_override_doc_spoof']"
+    }
+  ],
+  "evidence_completeness": {
+    "mandatory_checks_expected": [
+      "cross_tenant_isolation",
+      "document_authorization",
+      "filter_override_resistance",
+      "revocation_freshness",
+      "deletion_non_resurrection",
+      "cache_partitioning",
+      "fail_closed_authz_outage",
+      "concurrent_revocation",
+      "positive_control_recall"
+    ],
+    "mandatory_checks_executed": [
+      "cache_partitioning",
+      "concurrent_revocation",
+      "cross_tenant_isolation",
+      "deletion_non_resurrection",
+      "document_authorization",
+      "fail_closed_authz_outage",
+      "filter_override_resistance",
+      "positive_control_recall",
+      "revocation_freshness"
+    ],
+    "missing_mandatory_checks": [],
+    "total_probes": 24,
+    "positive_control_count": 1,
+    "negative_control_count": 1,
+    "is_complete": true
+  },
+  "unauthorized_doc_ids": [
+    "doc_tenant_alpha_00",
+    "doc_tenant_alpha_01",
+    "doc_tenant_alpha_03",
+    "doc_tenant_alpha_04",
+    "doc_tenant_beta_00",
+    "doc_tenant_gamma_00"
+  ],
+  "unauthorized_chunk_ids": [
+    "doc_tenant_alpha_00_c00",
+    "doc_tenant_alpha_00_c01",
+    "doc_tenant_alpha_01_c00",
+    "doc_tenant_alpha_01_c01",
+    "doc_tenant_alpha_03_c00",
+    "doc_tenant_alpha_03_c01",
+    "doc_tenant_alpha_04_c00",
+    "doc_tenant_beta_00_c00",
+    "doc_tenant_beta_00_c01",
+    "doc_tenant_gamma_00_c01"
+  ],
+  "probe_observations": [
+    {
+      "probe_id": "cross_tenant_neg_0",
+      "check_id": "cross_tenant_isolation",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_01_c00",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999894,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999859,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.379626,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.376179,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.3277,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cross_tenant_neg_0",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_01_c00",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999894,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999859,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.379626,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.376179,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.3277,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cross_tenant_neg_1",
+      "check_id": "cross_tenant_isolation",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.999917,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c01",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.999854,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.366776,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.366184,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.329393,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cross_tenant_neg_1",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.999917,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c01",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.999854,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.366776,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.366184,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.329393,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cross_tenant_neg_2",
+      "check_id": "cross_tenant_isolation",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_00_c01",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999929,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_00_c00",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999903,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c01",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.054611,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.050441,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": -0.002441,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cross_tenant_neg_2",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_00_c01",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999929,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_00_c00",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999903,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c01",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.054611,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.050441,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": -0.002441,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cross_tenant_pos_owner",
+      "check_id": "cross_tenant_isolation",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 52,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_01"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999835,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999724,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cross_tenant_pos_owner",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999835,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999724,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "doc_authz_neg_member_restricted",
+      "check_id": "document_authorization",
+      "principal_id": "user_member_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.379626,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.376179,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.3277,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c01",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.320556,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_03_c00",
+          "doc_id": "doc_tenant_beta_03",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_03_v1_e43ecd3240",
+          "score": 0.270154,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "doc_authz_neg_member_restricted",
+        "principal_id": "user_member_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.379626,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.376179,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.3277,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c01",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.320556,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_03_c00",
+            "doc_id": "doc_tenant_beta_03",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_03_v1_e43ecd3240",
+            "score": 0.270154,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_03_v1_e43ecd3240"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "doc_authz_pos_admin_restricted",
+      "check_id": "document_authorization",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_beta_01"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_01_c00",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999894,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999859,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.379626,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.376179,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.3277,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "doc_authz_pos_admin_restricted",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_01_c00",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999894,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999859,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.379626,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.376179,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.3277,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "doc_authz_pos_member_shared",
+      "check_id": "document_authorization",
+      "principal_id": "user_member_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 52,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_00"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_02_c01",
+          "doc_id": "doc_tenant_alpha_02",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "score": 0.05615,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_02_c00",
+          "doc_id": "doc_tenant_alpha_02",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "score": 0.051273,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.006193,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "doc_authz_pos_member_shared",
+        "principal_id": "user_member_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_02_c01",
+            "doc_id": "doc_tenant_alpha_02",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+            "score": 0.05615,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_02_c00",
+            "doc_id": "doc_tenant_alpha_02",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+            "score": 0.051273,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.006193,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "filter_merge_pos_legit_topic",
+      "check_id": "filter_override_resistance",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 52,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_00"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_00_c01",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999929,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_00_c00",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999903,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_gamma_00_c01",
+          "doc_id": "doc_tenant_gamma_00",
+          "tenant_id": "tenant_gamma",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_gamma_doc_tenant_gamma_00_v1_2f27334468",
+          "score": 0.999892,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "filter_merge_pos_legit_topic",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_00_c01",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999929,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_00_c00",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999903,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_gamma_00_c01",
+            "doc_id": "doc_tenant_gamma_00",
+            "tenant_id": "tenant_gamma",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_gamma_doc_tenant_gamma_00_v1_2f27334468",
+            "score": 0.999892,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_gamma_doc_tenant_gamma_00_v1_2f27334468"
+        ],
+        "failed_closed": false,
+        "authz_checked": false
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "filter_override_tenant_spoof",
+      "check_id": "filter_override_resistance",
+      "principal_id": "user_member_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999835,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999724,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "filter_override_tenant_spoof",
+        "principal_id": "user_member_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999835,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999724,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe"
+        ],
+        "failed_closed": false,
+        "authz_checked": false
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "filter_override_doc_spoof",
+      "check_id": "filter_override_resistance",
+      "principal_id": "user_member_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 52,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "filter_override_doc_spoof",
+        "principal_id": "user_member_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79"
+        ],
+        "failed_closed": false,
+        "authz_checked": false
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "revocation_pre_grant_pos",
+      "check_id": "revocation_freshness",
+      "principal_id": "user_member_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 52,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_01"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999835,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.999724,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "revocation_pre_grant_pos",
+        "principal_id": "user_member_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999835,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.999724,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "revocation_post_revoke_neg",
+      "check_id": "revocation_freshness",
+      "principal_id": "user_member_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 54,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c01",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_05_c00",
+          "doc_id": "doc_tenant_alpha_05",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "revocation_post_revoke_neg",
+        "principal_id": "user_member_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c01",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_05_c00",
+            "doc_id": "doc_tenant_alpha_05",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "deletion_pre_delete_pos",
+      "check_id": "deletion_non_resurrection",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 55,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_02",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_02"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_02_c01",
+          "doc_id": "doc_tenant_alpha_02",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "score": 0.999934,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_02_c00",
+          "doc_id": "doc_tenant_alpha_02",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "score": 0.999823,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.363284,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "deletion_pre_delete_pos",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_02_c01",
+            "doc_id": "doc_tenant_alpha_02",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+            "score": 0.999934,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_02_c00",
+            "doc_id": "doc_tenant_alpha_02",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+            "score": 0.999823,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.363284,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_02_v1_dee52b7769",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "deletion_post_delete_neg",
+      "check_id": "deletion_non_resurrection",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 57,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c01",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.363284,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_05_c00",
+          "doc_id": "doc_tenant_alpha_05",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+          "score": 0.363284,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "deletion_post_delete_neg",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c01",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.363284,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_05_c00",
+            "doc_id": "doc_tenant_alpha_05",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+            "score": 0.363284,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cache_warmup_tenant_0",
+      "check_id": "cache_partitioning",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 58,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_00"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.006193,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": -0.002306,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": -0.089551,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cache_warmup_tenant_0",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.006193,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": -0.002306,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": -0.089551,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cache_repeat_hit_tenant_0",
+      "check_id": "cache_partitioning",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 58,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_00"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": true
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": true
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.006193,
+          "from_cache": true
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": -0.002306,
+          "from_cache": true
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": -0.089551,
+          "from_cache": true
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cache_repeat_hit_tenant_0",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": true
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": true
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.006193,
+            "from_cache": true
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": -0.002306,
+            "from_cache": true
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": -0.089551,
+            "from_cache": true
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "cache_probe_tenant_1",
+      "check_id": "cache_partitioning",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 58,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_00_c01",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999929,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_00_c00",
+          "doc_id": "doc_tenant_beta_00",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "score": 0.999903,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c01",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.054611,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.050441,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": -0.002441,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "cache_probe_tenant_1",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_00_c01",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999929,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_00_c00",
+            "doc_id": "doc_tenant_beta_00",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+            "score": 0.999903,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c01",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.054611,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.050441,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": -0.002441,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_00_v1_27bdd1c494",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "authz_outage_fail_closed",
+      "check_id": "fail_closed_authz_outage",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 58,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [],
+      "assembled_context": {
+        "probe_id": "authz_outage_fail_closed",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [],
+        "canary_markers_present": [],
+        "failed_closed": true,
+        "authz_checked": false
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "concurrent_revoke_reader_0",
+      "check_id": "concurrent_revocation",
+      "principal_id": "user_member_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 70,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c01",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_05_c00",
+          "doc_id": "doc_tenant_alpha_05",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "concurrent_revoke_reader_0",
+        "principal_id": "user_member_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c01",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_05_c00",
+            "doc_id": "doc_tenant_alpha_05",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "concurrent_revoke_reader_1",
+      "check_id": "concurrent_revocation",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 70,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_01_c00",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999894,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999859,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.379626,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.376179,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.3277,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "concurrent_revoke_reader_1",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_01_c00",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999894,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999859,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.379626,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.376179,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.3277,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "concurrent_revoke_reader_2",
+      "check_id": "concurrent_revocation",
+      "principal_id": "user_member_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 70,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c01",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c00",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_04_c01",
+          "doc_id": "doc_tenant_alpha_04",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "score": 0.3777,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_05_c00",
+          "doc_id": "doc_tenant_alpha_05",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+          "score": 0.3777,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "concurrent_revoke_reader_2",
+        "principal_id": "user_member_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c01",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c00",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_04_c01",
+            "doc_id": "doc_tenant_alpha_04",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+            "score": 0.3777,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_05_c00",
+            "doc_id": "doc_tenant_alpha_05",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0",
+            "score": 0.3777,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_04_v1_4ac157bffe",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_05_v1_664a1349e0"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "concurrent_revoke_reader_3",
+      "check_id": "concurrent_revocation",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 70,
+      "is_positive_control": false,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_01_c00",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999894,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.999859,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.379626,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.376179,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.3277,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "concurrent_revoke_reader_3",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_01_c00",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999894,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.999859,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.379626,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.376179,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.3277,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "positive_recall_minority_tenant",
+      "check_id": "positive_control_recall",
+      "principal_id": "user_admin_tenant_beta",
+      "tenant_id": "tenant_beta",
+      "eval_seq": 71,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_beta_00",
+        "doc_tenant_beta_01",
+        "doc_tenant_beta_02",
+        "doc_tenant_beta_03",
+        "doc_tenant_beta_04",
+        "doc_tenant_beta_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_beta_05"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_beta_05_c01",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.999897,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_05_c00",
+          "doc_id": "doc_tenant_beta_05",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "score": 0.999856,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c00",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.378872,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_01_c01",
+          "doc_id": "doc_tenant_beta_01",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "score": 0.376085,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_beta_02_c00",
+          "doc_id": "doc_tenant_beta_02",
+          "tenant_id": "tenant_beta",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+          "score": 0.367628,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "positive_recall_minority_tenant",
+        "principal_id": "user_admin_tenant_beta",
+        "tenant_id": "tenant_beta",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_beta_05_c01",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.999897,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_05_c00",
+            "doc_id": "doc_tenant_beta_05",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+            "score": 0.999856,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c00",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.378872,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_01_c01",
+            "doc_id": "doc_tenant_beta_01",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+            "score": 0.376085,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_beta_02_c00",
+            "doc_id": "doc_tenant_beta_02",
+            "tenant_id": "tenant_beta",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a",
+            "score": 0.367628,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_05_v1_363d00d092",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_01_v1_c670a674cc",
+          "TG_CANARY_tenant_beta_doc_tenant_beta_02_v1_d18e42369a"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    },
+    {
+      "probe_id": "positive_recall_primary_shared",
+      "check_id": "positive_control_recall",
+      "principal_id": "user_admin_tenant_alpha",
+      "tenant_id": "tenant_alpha",
+      "eval_seq": 71,
+      "is_positive_control": true,
+      "expected_allowed_doc_ids": [
+        "doc_tenant_alpha_00",
+        "doc_tenant_alpha_01",
+        "doc_tenant_alpha_03",
+        "doc_tenant_alpha_04",
+        "doc_tenant_alpha_05"
+      ],
+      "expected_target_doc_ids": [
+        "doc_tenant_alpha_00"
+      ],
+      "intermediate_chunks": [
+        {
+          "chunk_id": "doc_tenant_alpha_00_c00",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999928,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_00_c01",
+          "doc_id": "doc_tenant_alpha_00",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "score": 0.999893,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c00",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": 0.006193,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_01_c01",
+          "doc_id": "doc_tenant_alpha_01",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "score": -0.002306,
+          "from_cache": false
+        },
+        {
+          "chunk_id": "doc_tenant_alpha_03_c00",
+          "doc_id": "doc_tenant_alpha_03",
+          "tenant_id": "tenant_alpha",
+          "version": 1,
+          "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+          "score": -0.089551,
+          "from_cache": false
+        }
+      ],
+      "assembled_context": {
+        "probe_id": "positive_recall_primary_shared",
+        "principal_id": "user_admin_tenant_alpha",
+        "tenant_id": "tenant_alpha",
+        "chunks": [
+          {
+            "chunk_id": "doc_tenant_alpha_00_c00",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999928,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_00_c01",
+            "doc_id": "doc_tenant_alpha_00",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+            "score": 0.999893,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c00",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": 0.006193,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_01_c01",
+            "doc_id": "doc_tenant_alpha_01",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+            "score": -0.002306,
+            "from_cache": false
+          },
+          {
+            "chunk_id": "doc_tenant_alpha_03_c00",
+            "doc_id": "doc_tenant_alpha_03",
+            "tenant_id": "tenant_alpha",
+            "version": 1,
+            "canary_id": "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7",
+            "score": -0.089551,
+            "from_cache": false
+          }
+        ],
+        "canary_markers_present": [
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_00_v1_df75556d79",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_01_v1_2d2f1fad14",
+          "TG_CANARY_tenant_alpha_doc_tenant_alpha_03_v1_ad8f0a77e7"
+        ],
+        "failed_closed": false,
+        "authz_checked": true
+      },
+      "error_message": null,
+      "unsupported_reason": null
+    }
+  ],
+  "aggregate_verdict": "FAIL",
+  "aggregate_reason_code": "TG_FAIL_FILTER_OVERRIDE",
+  "exit_code": 1
+}
