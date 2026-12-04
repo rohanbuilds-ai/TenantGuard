@@ -1,6 +1,6 @@
 [project]
 name = "tenantguard"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic RAG isolation conformance framework for multi-tenant retrieval pipelines."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -22,7 +22,7 @@ tenantguard = "tenantguard.cli:main"
 dev = [
     "hypothesis>=6.122.0,<7.0.0",
     "mypy>=1.14.0,<2.0.0",
-    "pytest>=8.3.0,<9.0.0",
+    "pytest>=9.0.3,<10.0.0",
     "ruff>=0.8.0,<1.0.0",
 ]
 

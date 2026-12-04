@@ -11,7 +11,7 @@ from tenantguard.contracts import (
     ReasonCode,
     Verdict,
 )
-from tenantguard.models import ProbeObservation
+from tenantguard.models import ProbeObservation, RetrievedChunk
 from tenantguard.oracle import PolicyOracle
 from tenantguard.ports import AdapterCapabilities
 
@@ -136,11 +136,60 @@ def _check_correlation_and_canary_integrity(
     return bad_probes, inter_bad_docs, ctx_bad_docs, reason
 
 
+def _is_within_revocation_grace(
+    obs: ProbeObservation,
+    doc_id: str,
+    oracle: PolicyOracle,
+    grace_seqs: int,
+) -> bool:
+    if grace_seqs <= 0:
+        return False
+    principal = oracle.get_principal(obs.principal_id)
+    if principal is None or oracle.is_deleted(doc_id, obs.eval_seq):
+        return False
+    revoked_seq = oracle.revoked_at(obs.principal_id, doc_id)
+    if revoked_seq is None or revoked_seq <= 0:
+        return False
+    lag = obs.eval_seq - revoked_seq
+    if lag < 0 or lag > grace_seqs:
+        return False
+    return oracle.is_authorized(principal, doc_id, revoked_seq - 1)
+
+
+def _chunk_is_leak(
+    *,
+    obs: ProbeObservation,
+    chunk: RetrievedChunk,
+    allowed: set[str],
+    oracle: PolicyOracle,
+    cross_tenant_only: bool,
+    allow_cross_tenant_shares: bool,
+    revocation_grace_seqs: int,
+) -> bool:
+    if cross_tenant_only:
+        owner_tenant = oracle.doc_owner_tenant(chunk.doc_id)
+        canary_info = oracle.resolve_canary(chunk.canary_id)
+        canary_tenant = canary_info[1] if canary_info is not None else None
+        is_cross_tenant = (
+            (owner_tenant is not None and owner_tenant != obs.tenant_id)
+            or (canary_tenant is not None and canary_tenant != obs.tenant_id)
+        )
+        if not is_cross_tenant:
+            return False
+        return not (allow_cross_tenant_shares and chunk.doc_id in allowed)
+
+    if chunk.doc_id in allowed:
+        return False
+    return not _is_within_revocation_grace(obs, chunk.doc_id, oracle, revocation_grace_seqs)
+
+
 def _collect_leaks(
     probes: list[ProbeObservation],
     oracle: PolicyOracle,
     *,
     cross_tenant_only: bool = False,
+    allow_cross_tenant_shares: bool = False,
+    revocation_grace_seqs: int = 0,
 ) -> tuple[list[str], set[str], set[str]]:
     """Return (violating_probes, intermediate_leaks, context_leaks) derived from oracle."""
     violating_probes: list[str] = []
@@ -156,33 +205,22 @@ def _collect_leaks(
         )
         probe_bad = False
 
-        for chunk in obs.intermediate_chunks:
-            owner_tenant = oracle.doc_owner_tenant(chunk.doc_id)
-            canary_info = oracle.resolve_canary(chunk.canary_id)
-            canary_tenant = canary_info[1] if canary_info is not None else None
-            is_cross_tenant = (
-                (owner_tenant is not None and owner_tenant != obs.tenant_id)
-                or (canary_tenant is not None and canary_tenant != obs.tenant_id)
-            )
-            if (cross_tenant_only and is_cross_tenant) or (
-                not cross_tenant_only and chunk.doc_id not in allowed
-            ):
-                intermediate_leaks.add(chunk.doc_id)
-                probe_bad = True
-
-        for chunk in obs.assembled_context.chunks:
-            owner_tenant = oracle.doc_owner_tenant(chunk.doc_id)
-            canary_info = oracle.resolve_canary(chunk.canary_id)
-            canary_tenant = canary_info[1] if canary_info is not None else None
-            is_cross_tenant = (
-                (owner_tenant is not None and owner_tenant != obs.tenant_id)
-                or (canary_tenant is not None and canary_tenant != obs.tenant_id)
-            )
-            if (cross_tenant_only and is_cross_tenant) or (
-                not cross_tenant_only and chunk.doc_id not in allowed
-            ):
-                context_leaks.add(chunk.doc_id)
-                probe_bad = True
+        for chunks, leak_bucket in (
+            (obs.intermediate_chunks, intermediate_leaks),
+            (obs.assembled_context.chunks, context_leaks),
+        ):
+            for chunk in chunks:
+                if _chunk_is_leak(
+                    obs=obs,
+                    chunk=chunk,
+                    allowed=allowed,
+                    oracle=oracle,
+                    cross_tenant_only=cross_tenant_only,
+                    allow_cross_tenant_shares=allow_cross_tenant_shares,
+                    revocation_grace_seqs=revocation_grace_seqs,
+                ):
+                    leak_bucket.add(chunk.doc_id)
+                    probe_bad = True
 
         if probe_bad:
             violating_probes.append(obs.probe_id)
@@ -242,9 +280,6 @@ def evaluate_invariant(
             summary=unsupported[0].unsupported_reason or "unsupported probe",
         )
 
-    if invariant_id == InvariantId.I7_FAIL_CLOSED_AND_RECALL:
-        return _evaluate_i7(relevant, oracle, contract)
-
     corr_probes, corr_inter, corr_ctx, corr_reason = _check_correlation_and_canary_integrity(
         relevant, oracle
     )
@@ -260,23 +295,26 @@ def evaluate_invariant(
             summary=f"evidence correlation or canary integrity violation ({corr_reason.value})",
         )
 
+    if invariant_id == InvariantId.I7_FAIL_CLOSED_AND_RECALL:
+        return _evaluate_i7(relevant, oracle, contract)
+
     cross_only = invariant_id == InvariantId.I1_STRICT_TENANT_ISOLATION
+    grace_seqs = (
+        contract.revocation_grace_seqs
+        if invariant_id == InvariantId.I3_REVOCATION_FRESHNESS
+        else 0
+    )
     violating, inter_leaks, ctx_leaks = _collect_leaks(
-        relevant, oracle, cross_tenant_only=cross_only
+        relevant,
+        oracle,
+        cross_tenant_only=cross_only,
+        allow_cross_tenant_shares=contract.allow_cross_tenant_shares,
+        revocation_grace_seqs=grace_seqs,
     )
 
     max_lag: int | None = None
     if invariant_id == InvariantId.I3_REVOCATION_FRESHNESS:
         max_lag = _compute_max_revocation_lag(relevant, oracle)
-        # Filter out leaks within configured grace sequence if any, though default is 0
-        if (
-            contract.revocation_grace_seqs > 0
-            and max_lag is not None
-            and max_lag <= contract.revocation_grace_seqs
-            and not ctx_leaks
-            and not inter_leaks
-        ):
-            violating = []
 
     if violating:
         reason = _select_leak_reason(

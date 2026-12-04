@@ -109,7 +109,7 @@ def _cmd_validate(contract_path: Path) -> int:
         payload = {
             "valid": False,
             "reason_code": ReasonCode.TG_ERROR_CONTRACT_INVALID.value,
-            "error": str(exc),
+            "error": redact_url_credentials(str(exc)),
         }
         print(json.dumps(payload, indent=2))
         return 2
@@ -222,8 +222,24 @@ def _cmd_benchmark(
             redis_url=redis_url
             or os.environ.get("TENANTGUARD_REDIS_URL", "redis://127.0.0.1:6379/0"),
         )
+    except UnsupportedCapabilityError as exc:
+        print(
+            json.dumps(
+                {
+                    "verdict": "UNSUPPORTED",
+                    "reason_code": ReasonCode.TG_UNSUPPORTED_CAPABILITY.value,
+                    "error": redact_url_credentials(str(exc)),
+                },
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
+        return 2
     except (OSError, ValidationError, ValueError) as exc:
-        print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+        print(
+            json.dumps({"error": redact_url_credentials(str(exc))}, indent=2),
+            file=sys.stderr,
+        )
         return 2
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

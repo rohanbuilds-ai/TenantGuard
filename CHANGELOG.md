@@ -2,6 +2,16 @@
 
 All notable changes to TenantGuard are documented in this file.
 
+## [0.1.1] - 2026-12-04
+
+### Security & Bug Fixes
+- Deleted OpenFGA relationship tuples inside `QdrantLiveAdapter.delete_document` (`read_object_tuples` + `delete_object_tuples`), preventing stale cache hits from re-authorizing deleted documents and failing loudly with redacted errors on partial cleanup failures (`adapters/qdrant.py`, `adapters/openfga.py`).
+- Fixed `ExperimentRunner._run_concurrent_revocation_probes` deadlock risk (`try/finally` + barrier/event timeouts) and enabled true in-flight concurrent reader overlap during `set_acl()` (`runner.py`).
+- Stored retrieval cache `acl_epoch` in Redis (`_ATOMIC_EPOCH_PUT_LUA`) instead of process-local memory so multi-worker invalidations stay synchronized (`adapters/redis_cache.py`).
+- Enforced canary/correlation integrity checks before `I7` evaluation, fixed `revocation_grace_seqs` leakage filtering, respected `allow_cross_tenant_shares` in invariant evaluation, and added `OpenFGAAuthorizationAdapter` lock coverage (`invariants.py`, `report.py`, `openfga.py`).
+- Hardened URL credential redaction for passwords containing `/` or `@` and applied redaction in `benchmark` CLI errors (`ports.py`, `cli.py`).
+- Upgraded dev dependency `pytest` to `>=9.0.3` to remediate `PYSEC-2026-1845`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

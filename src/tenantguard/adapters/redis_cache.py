@@ -48,6 +48,16 @@ def build_partitioned_cache_key(
     return f"tg:{ns}:p:{digest}"
 
 
+_ATOMIC_EPOCH_PUT_LUA = """
+local cur = tonumber(redis.call('GET', KEYS[1]) or '0')
+if cur ~= tonumber(ARGV[1]) then
+    return 0
+end
+redis.call('SET', KEYS[2], ARGV[2], 'EX', tonumber(ARGV[3]))
+return 1
+"""
+
+
 class RedisRetrievalCacheAdapter:
     """Run-scoped Redis retrieval cache with explicit tenant/epoch partitioning."""
 
@@ -68,7 +78,7 @@ class RedisRetrievalCacheAdapter:
         self._run_ns = run_namespace.strip()
         self._shared_unpartitioned = shared_unpartitioned
         self._lock = threading.RLock()
-        self._acl_epoch = 0
+        self._epoch_key = f"tg:{self._run_ns}:acl_epoch"
         self._client: Any = redis_lib.Redis.from_url(
             self._config.url,
             decode_responses=True,
@@ -83,12 +93,12 @@ class RedisRetrievalCacheAdapter:
 
     def current_epoch(self) -> int:
         with self._lock:
-            return self._acl_epoch
+            raw = self._client.get(self._epoch_key)
+            return 0 if raw is None else int(raw)
 
     def bump_epoch(self) -> int:
         with self._lock:
-            self._acl_epoch += 1
-            return self._acl_epoch
+            return int(self._client.incr(self._epoch_key))
 
     def get(
         self,
@@ -97,21 +107,22 @@ class RedisRetrievalCacheAdapter:
         query_key: str,
     ) -> tuple[RetrievedChunk, ...] | None:
         with self._lock:
-            key = self._build_key(tenant_id, principal_id, query_key)
-        t0 = time.perf_counter()
-        raw = self._client.get(key)
-        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            epoch = self.current_epoch()
+            key = self._build_key(tenant_id, principal_id, query_key, acl_epoch=epoch)
+            t0 = time.perf_counter()
+            raw = self._client.get(key)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-        if raw is None:
-            self.miss_latencies_ms.append(elapsed_ms)
-            return None
+            if raw is None:
+                self.miss_latencies_ms.append(elapsed_ms)
+                return None
 
-        self.hit_latencies_ms.append(elapsed_ms)
-        items = json.loads(str(raw))
-        return tuple(
-            RetrievedChunk.model_validate(item).model_copy(update={"from_cache": True})
-            for item in items
-        )
+            self.hit_latencies_ms.append(elapsed_ms)
+            items = json.loads(str(raw))
+            return tuple(
+                RetrievedChunk.model_validate(item).model_copy(update={"from_cache": True})
+                for item in items
+            )
 
     def put(
         self,
@@ -122,14 +133,26 @@ class RedisRetrievalCacheAdapter:
         *,
         expected_epoch: int | None = None,
     ) -> bool:
-        with self._lock:
-            if expected_epoch is not None and self._acl_epoch != expected_epoch:
-                # Prevent an in-flight pre-revocation search from poisoning post-revocation cache
-                return False
-            key = self._build_key(tenant_id, principal_id, query_key)
         payload = json.dumps([chunk.model_dump(mode="json") for chunk in chunks])
-        self._client.set(key, payload, ex=300)
-        return True
+        with self._lock:
+            if expected_epoch is not None:
+                key = self._build_key(
+                    tenant_id, principal_id, query_key, acl_epoch=expected_epoch
+                )
+                written = self._client.eval(
+                    _ATOMIC_EPOCH_PUT_LUA,
+                    2,
+                    self._epoch_key,
+                    key,
+                    str(expected_epoch),
+                    payload,
+                    "300",
+                )
+                return bool(int(written))
+            epoch = self.current_epoch()
+            key = self._build_key(tenant_id, principal_id, query_key, acl_epoch=epoch)
+            self._client.set(key, payload, ex=300)
+            return True
 
     def invalidate_document(self, doc_id: str) -> None:
         """Invalidate partitioned cache entries by advancing epoch on ACL/doc changes."""
@@ -150,12 +173,19 @@ class RedisRetrievalCacheAdapter:
             self._client.close()
         return deleted
 
-    def _build_key(self, tenant_id: str, principal_id: str, query_key: str) -> str:
+    def _build_key(
+        self,
+        tenant_id: str,
+        principal_id: str,
+        query_key: str,
+        *,
+        acl_epoch: int,
+    ) -> str:
         return build_partitioned_cache_key(
             run_namespace=self._run_ns,
             tenant_id=tenant_id,
             principal_id=principal_id,
-            acl_epoch=self._acl_epoch,
+            acl_epoch=acl_epoch,
             query_key=query_key,
             shared_unpartitioned=self._shared_unpartitioned,
             partition_by_tenant=self._config.partition_by_tenant,

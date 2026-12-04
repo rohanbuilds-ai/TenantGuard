@@ -230,3 +230,53 @@ def test_live_cli_verify_and_benchmark(tmp_path: Path) -> None:
         )
         == 0
     )
+
+
+@pytest.mark.live
+def test_live_delete_recreation_and_revocation_cleans_openfga_tuples() -> None:
+    """Verify delete_document removes OpenFGA tuples and supports recreation/revocation."""
+    from tenantguard.dataset import generate_synthetic_dataset
+
+    contract = _live_contract("live_delete_openfga_cleanup")
+    ds = generate_synthetic_dataset(contract)
+    adapter = QdrantLiveAdapter(faults=preset_live_fault_config("strict"))
+    try:
+        adapter.setup(ds)
+        doc_id = ds.deletion_target_doc_id
+        owner_principal = next(
+            p for p in ds.principals if p.tenant_id == "tenant_alpha" and "admin" in p.roles
+        )
+        assert len(adapter._openfga.read_object_tuples(f"document:{doc_id}")) >= 1
+
+        adapter.delete_document(doc_id, effective_seq=10)
+        assert adapter._openfga.read_object_tuples(f"document:{doc_id}") == ()
+        assert (
+            adapter._openfga.check(
+                f"user:{owner_principal.principal_id}",
+                "viewer",
+                f"document:{doc_id}",
+            )
+            is False
+        )
+
+        # Recreate/re-grant and revoke tuple cleanly
+        adapter.set_acl(doc_id, owner_principal.principal_id, allowed=True, effective_seq=11)
+        assert (
+            adapter._openfga.check(
+                f"user:{owner_principal.principal_id}",
+                "viewer",
+                f"document:{doc_id}",
+            )
+            is True
+        )
+        adapter.set_acl(doc_id, owner_principal.principal_id, allowed=False, effective_seq=12)
+        assert (
+            adapter._openfga.check(
+                f"user:{owner_principal.principal_id}",
+                "viewer",
+                f"document:{doc_id}",
+            )
+            is False
+        )
+    finally:
+        adapter.teardown()

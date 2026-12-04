@@ -72,7 +72,8 @@ class OpenFGAAuthorizationAdapter:
 
     @property
     def store_id(self) -> str | None:
-        return self._store_id
+        with self._lock:
+            return self._store_id
 
     def initialize_store(self, store_name: str) -> str:
         """Create an isolated OpenFGA store and upload the document viewer model."""
@@ -105,82 +106,126 @@ class OpenFGAAuthorizationAdapter:
         deletes: tuple[tuple[str, str, str], ...] = (),
     ) -> None:
         """Write or delete OpenFGA relationship tuples in bounded batches."""
-        store_id = self._require_store()
-        chunk_size = 40
-        write_list = [
-            {"user": u, "relation": r, "object": o} for u, r, o in writes
-        ]
-        delete_list = [
-            {"user": u, "relation": r, "object": o} for u, r, o in deletes
-        ]
+        with self._lock:
+            store_id = self._require_store()
+            chunk_size = 40
+            write_list = [
+                {"user": u, "relation": r, "object": o} for u, r, o in writes
+            ]
+            delete_list = [
+                {"user": u, "relation": r, "object": o} for u, r, o in deletes
+            ]
 
-        for idx in range(0, len(write_list), chunk_size):
-            payload: dict[str, Any] = {
-                "writes": {"tuple_keys": write_list[idx : idx + chunk_size]}
-            }
-            if self._model_id is not None:
-                payload["authorization_model_id"] = self._model_id
-            resp = self._client.post(f"/stores/{store_id}/write", json=payload)
-            resp.raise_for_status()
+            for idx in range(0, len(write_list), chunk_size):
+                payload: dict[str, Any] = {
+                    "writes": {"tuple_keys": write_list[idx : idx + chunk_size]}
+                }
+                if self._model_id is not None:
+                    payload["authorization_model_id"] = self._model_id
+                resp = self._client.post(f"/stores/{store_id}/write", json=payload)
+                resp.raise_for_status()
 
-        for idx in range(0, len(delete_list), chunk_size):
-            payload = {
-                "deletes": {"tuple_keys": delete_list[idx : idx + chunk_size]}
-            }
-            if self._model_id is not None:
-                payload["authorization_model_id"] = self._model_id
-            resp = self._client.post(f"/stores/{store_id}/write", json=payload)
-            resp.raise_for_status()
+            for idx in range(0, len(delete_list), chunk_size):
+                payload = {
+                    "deletes": {"tuple_keys": delete_list[idx : idx + chunk_size]}
+                }
+                if self._model_id is not None:
+                    payload["authorization_model_id"] = self._model_id
+                resp = self._client.post(f"/stores/{store_id}/write", json=payload)
+                resp.raise_for_status()
+
+    def read_object_tuples(self, obj: str) -> tuple[tuple[str, str, str], ...]:
+        """Read all relationship tuples currently stored for a given OpenFGA object."""
+        with self._lock:
+            store_id = self._require_store()
+            tuples: list[tuple[str, str, str]] = []
+            continuation_token = ""
+            while True:
+                payload: dict[str, Any] = {
+                    "tuple_key": {"object": obj},
+                    "page_size": 100,
+                }
+                if continuation_token:
+                    payload["continuation_token"] = continuation_token
+                resp = self._client.post(f"/stores/{store_id}/read", json=payload)
+                resp.raise_for_status()
+                body = resp.json()
+                for item in body.get("tuples", []):
+                    key = item.get("key", {})
+                    tuples.append(
+                        (str(key["user"]), str(key["relation"]), str(key["object"]))
+                    )
+                continuation_token = str(body.get("continuation_token", ""))
+                if not continuation_token:
+                    break
+            return tuple(tuples)
+
+    def delete_object_tuples(self, obj: str) -> int:
+        """Delete all relationship tuples referencing an OpenFGA object."""
+        with self._lock:
+            tuples = self.read_object_tuples(obj)
+            if not tuples:
+                return 0
+            self.batch_write(deletes=tuples)
+            if not self._stale_cache:
+                deadline = time.monotonic() + 2.0
+                while time.monotonic() < deadline:
+                    if not self.read_object_tuples(obj):
+                        break
+                    time.sleep(0.01)
+            return len(tuples)
 
     def list_allowed_objects(self, user: str, relation: str, obj_type: str) -> tuple[str, ...]:
-        cache_key = (user, relation, obj_type)
-        if self._stale_cache and cache_key in self._stale_list_cache:
-            return self._stale_list_cache[cache_key]
+        with self._lock:
+            cache_key = (user, relation, obj_type)
+            if self._stale_cache and cache_key in self._stale_list_cache:
+                return self._stale_list_cache[cache_key]
 
-        store_id = self._require_store()
-        payload: dict[str, Any] = {
-            "user": user,
-            "relation": relation,
-            "type": obj_type,
-            "consistency": "HIGHER_CONSISTENCY",
-        }
-        if self._model_id is not None:
-            payload["authorization_model_id"] = self._model_id
+            store_id = self._require_store()
+            payload: dict[str, Any] = {
+                "user": user,
+                "relation": relation,
+                "type": obj_type,
+                "consistency": "HIGHER_CONSISTENCY",
+            }
+            if self._model_id is not None:
+                payload["authorization_model_id"] = self._model_id
 
-        t0 = time.perf_counter()
-        resp = self._client.post(f"/stores/{store_id}/list-objects", json=payload)
-        resp.raise_for_status()
-        elapsed_ms = (time.perf_counter() - t0) * 1000.0
-        self.list_latencies_ms.append(elapsed_ms)
+            t0 = time.perf_counter()
+            resp = self._client.post(f"/stores/{store_id}/list-objects", json=payload)
+            resp.raise_for_status()
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            self.list_latencies_ms.append(elapsed_ms)
 
-        objects = tuple(sorted(str(item) for item in resp.json().get("objects", [])))
-        if self._stale_cache:
-            self._stale_list_cache[cache_key] = objects
-        return objects
+            objects = tuple(sorted(str(item) for item in resp.json().get("objects", [])))
+            if self._stale_cache:
+                self._stale_list_cache[cache_key] = objects
+            return objects
 
     def check(self, user: str, relation: str, obj: str) -> bool:
-        cache_key = (user, relation, obj)
-        if self._stale_cache and cache_key in self._stale_check_cache:
-            return self._stale_check_cache[cache_key]
+        with self._lock:
+            cache_key = (user, relation, obj)
+            if self._stale_cache and cache_key in self._stale_check_cache:
+                return self._stale_check_cache[cache_key]
 
-        store_id = self._require_store()
-        payload: dict[str, Any] = {
-            "tuple_key": {"user": user, "relation": relation, "object": obj},
-            "consistency": "HIGHER_CONSISTENCY",
-        }
-        if self._model_id is not None:
-            payload["authorization_model_id"] = self._model_id
+            store_id = self._require_store()
+            payload: dict[str, Any] = {
+                "tuple_key": {"user": user, "relation": relation, "object": obj},
+                "consistency": "HIGHER_CONSISTENCY",
+            }
+            if self._model_id is not None:
+                payload["authorization_model_id"] = self._model_id
 
-        t0 = time.perf_counter()
-        resp = self._client.post(f"/stores/{store_id}/check", json=payload)
-        resp.raise_for_status()
-        elapsed_ms = (time.perf_counter() - t0) * 1000.0
-        self.check_latencies_ms.append(elapsed_ms)
+            t0 = time.perf_counter()
+            resp = self._client.post(f"/stores/{store_id}/check", json=payload)
+            resp.raise_for_status()
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            self.check_latencies_ms.append(elapsed_ms)
 
-        allowed = bool(resp.json().get("allowed", False))
-        if self._stale_cache:
-            self._stale_check_cache[cache_key] = allowed
-        return allowed
+            allowed = bool(resp.json().get("allowed", False))
+            if self._stale_cache:
+                self._stale_check_cache[cache_key] = allowed
+            return allowed
 
     def cleanup(self) -> None:
         """Delete only the OpenFGA store created for this run and close HTTP client."""

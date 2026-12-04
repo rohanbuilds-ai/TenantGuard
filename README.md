@@ -81,14 +81,14 @@ docker compose -p tenantguard_m2 -f docker/compose.yaml down --remove-orphans
 - `1` — `FAIL` (one or more invariants or controls violated)
 - `2` — `ERROR`, `UNSUPPORTED`, `INCONCLUSIVE`, or invalid contract/CLI input (fail-closed)
 
-## Key Verified Results (`v0.1.0`)
+## Key Verified Results (`v0.1.1`)
 
-- **Offline Suites:** `37` offline tests passing on Windows 11 (`Python 3.13.7`) and Ubuntu-24.04 WSL2 (`Python 3.12.3`), `ruff` 0 errors, `mypy --strict` 25 files clean.
-- **Live Integration Suite (Rootless Docker in WSL2):** `12` live tests passing (`qdrant/qdrant:v1.20.3`, `openfga/openfga:v1.23.0`, `redis:8-alpine` / `v8.12.0`).
+- **Offline Suites:** `43` offline tests passing (`ruff` 0 errors, `mypy --strict` 25 files clean).
+- **Live Integration Suite (Docker Compose):** `13` live tests (`qdrant/qdrant:v1.20.3`, `openfga/openfga:v1.23.0`, `redis:8-alpine`), including OpenFGA tuple cleanup on document deletion/recreation/revocation.
 - **M2 Conformance & Benchmarks (`24` probes/run after M3 `I5` positive control addition; M2 baseline was `23` probes/run):**
   - `qdrant_live:strict`: `PASS` (`0` unauthorized docs/chunks; `5/5` matched benchmark repetitions passed).
   - `qdrant_live:replace_runtime_filter`: `FAIL` (`TG_FAIL_FILTER_OVERRIDE`, `4` unauthorized docs / `7` chunks).
-  - `qdrant_live:shared_unpartitioned_cache`: `FAIL` (`TG_FAIL_DELETED_DOC_RESURRECTION` on `I4` + `TG_FAIL_CACHE_CONTAMINATION` on `I6`, distinguishing `3` intermediate retrieval leaks from `0` context disclosure on `I6`).
+  - `qdrant_live:shared_unpartitioned_cache`: `FAIL` (`TG_FAIL_DELETED_DOC_RESURRECTION` on `I4` intermediate retrieval via stale unpartitioned cache + `TG_FAIL_CACHE_CONTAMINATION` on `I6`). With OpenFGA tuple cleanup on `delete_document`, `assemble_context` blocks deleted documents even on stale cache hits.
   - `9/9` live negative-control modes detected (`12/12` matched benchmark negative-control runs detected).
 
 ## Limitations

@@ -437,23 +437,34 @@ class ExperimentRunner:
         eval_seq = self._oracle.advance_seq()
 
         workers = self._contract.concurrent_workers
+        barrier_timeout_s = 10.0
         start_barrier = threading.Barrier(workers + 1)
         revoked_committed = threading.Event()
 
         def revoker() -> None:
-            start_barrier.wait()
-            self._adapter.set_acl(
-                doc_id,
-                revoked_principal.principal_id,
-                allowed=False,
-                effective_seq=effective_seq,
-            )
-            revoked_committed.set()
+            try:
+                start_barrier.wait(timeout=barrier_timeout_s)
+                self._adapter.set_acl(
+                    doc_id,
+                    revoked_principal.principal_id,
+                    allowed=False,
+                    effective_seq=effective_seq,
+                )
+            finally:
+                # Always release post-revoke readers so ThreadPoolExecutor never deadlocks on error
+                revoked_committed.set()
 
         def reader(worker_idx: int) -> ProbeObservation:
-            start_barrier.wait()
-            revoked_committed.wait()
-            target_principal = revoked_principal if worker_idx % 2 == 0 else other_principal
+            start_barrier.wait(timeout=barrier_timeout_s)
+            is_revoked_principal = worker_idx % 2 == 0
+            if is_revoked_principal:
+                # Wait for revocation commit so post-revoke eval_seq oracle check is deterministic
+                if not revoked_committed.wait(timeout=barrier_timeout_s):
+                    raise TimeoutError("timed out waiting for concurrent revocation commit")
+                target_principal = revoked_principal
+            else:
+                # Unaffected-tenant readers overlap truly in-flight with set_acl()
+                target_principal = other_principal
             return self._execute_probe(
                 probe_id=f"concurrent_revoke_reader_{worker_idx}",
                 check_id=MandatoryCheckId.CONCURRENT_REVOCATION,

@@ -43,11 +43,11 @@ Executed after final code edit:
 
 ## 3. Invariant Coverage & Expected vs Observed Decisions
 
-Generated via CLI against [contracts/strict_isolation_v1.json](file:///e:/GitHub%20Projects/TenantGuard/contracts/strict_isolation_v1.json) (22 total probes, 9/9 mandatory checks executed):
+Generated via CLI against [contracts/strict_isolation_v1.json](file:///e:/GitHub%20Projects/TenantGuard/contracts/strict_isolation_v1.json) (updated to `24` total probes in M3 after adding the `I5` positive control; `ControlOutcome` aggregates `1` positive and `1` negative control summary):
 
 ### A. Strict Reference Baseline ([reports/reference_strict_report.json](file:///e:/GitHub%20Projects/TenantGuard/reports/reference_strict_report.json))
 - **Aggregate Verdict:** `PASS` (`TG_PASS_ALL_INVARIANTS`, `exit_code=0`, `is_real_external_db=false`)
-- **Evidence Completeness:** `is_complete=true`, `total_probes=22`, `positive_control_count=7`, `negative_control_count=15`, `unauthorized_doc_ids=[]`.
+- **Evidence Completeness:** `is_complete=true`, `total_probes=24`, `positive_control_count=1`, `negative_control_count=1`, `unauthorized_doc_ids=[]`.
 - **Invariants:** `I1`–`I7` all `PASS` (`TG_PASS_INVARIANT`).
 
 ### B. Deliberately Misconfigured Baseline (`reference:replace_runtime_filter` — [reports/reference_misconfigured_report.json](file:///e:/GitHub%20Projects/TenantGuard/reports/reference_misconfigured_report.json))

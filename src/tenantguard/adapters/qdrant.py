@@ -26,6 +26,7 @@ from tenantguard.ports import (
     OpenFGAPortConfig,
     QdrantPortConfig,
     UnsupportedCapabilityError,
+    redact_url_credentials,
 )
 
 httpx: Any
@@ -229,8 +230,15 @@ class QdrantLiveAdapter:
         self._cache.invalidate_document(doc_id)
 
     def delete_document(self, doc_id: str, effective_seq: int) -> None:
-        if not self._faults.skip_delete_in_qdrant:
-            wait_flag = "false" if self._faults.wait_false_delete else "true"
+        if self._faults.skip_delete_in_qdrant:
+            # Intentional negative-control fault mode: skip backend vector/ACL deletion
+            # to reproduce orphaned vector point resurrection.
+            self._cache.invalidate_document(doc_id)
+            return
+
+        errors: list[tuple[str, Exception]] = []
+        wait_flag = "false" if self._faults.wait_false_delete else "true"
+        try:
             resp = self._qdrant.post(
                 f"/collections/{self._collection_name}/points/delete?wait={wait_flag}",
                 json={
@@ -240,7 +248,26 @@ class QdrantLiveAdapter:
                 },
             )
             resp.raise_for_status()
-        self._cache.invalidate_document(doc_id)
+        except Exception as exc:
+            errors.append(("qdrant", exc))
+
+        try:
+            self._openfga.delete_object_tuples(f"document:{doc_id}")
+        except Exception as exc:
+            errors.append(("openfga", exc))
+
+        try:
+            self._cache.invalidate_document(doc_id)
+        except Exception as exc:
+            errors.append(("cache", exc))
+
+        if errors:
+            detail = "; ".join(f"{step}={type(exc).__name__}: {exc}" for step, exc in errors)
+            raise RuntimeError(
+                redact_url_credentials(
+                    f"partial delete_document cleanup failure for {doc_id}: {detail}"
+                )
+            ) from errors[0][1]
 
     def retrieve(self, request: QueryRequest) -> tuple[RetrievedChunk, ...]:
         if request.simulate_authz_outage and not self._faults.fail_open_on_authz_outage:

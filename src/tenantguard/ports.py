@@ -17,12 +17,19 @@ from tenantguard.models import (
 )
 
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
-_CREDENTIAL_URL_RE = re.compile(r"([a-zA-Z][a-zA-Z0-9+.-]*://)([^/@\s]+)@")
+_CREDENTIAL_URL_RE = re.compile(r"([a-zA-Z][a-zA-Z0-9+.-]*://)([^/?#\s'\"]+)@")
+_CREDENTIAL_SLASH_URL_RE = re.compile(
+    r"([a-zA-Z][a-zA-Z0-9+.-]*://)"
+    r"(?!(?:[a-zA-Z0-9.-]*\.[a-zA-Z0-9.-]+|localhost|\[[0-9a-fA-F:]+\]):\d+/)"
+    r"([^\s'\",}]+?:[^\s'\",}]+?)@"
+    r"(?=(?:[a-zA-Z0-9.-]*\.[a-zA-Z0-9.-]+|localhost|\[[0-9a-fA-F:]+\])(?::\d+)?(?:/|\?|#|\s|['\",}]|$))"
+)
 
 
 def redact_url_credentials(text: str) -> str:
     """Mask embedded user:password@ credentials in URLs before logging or reporting."""
-    return _CREDENTIAL_URL_RE.sub(r"\1***@", text)
+    masked = _CREDENTIAL_SLASH_URL_RE.sub(r"\1***@", text)
+    return _CREDENTIAL_URL_RE.sub(r"\1***@", masked)
 
 
 def validate_endpoint_url(

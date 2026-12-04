@@ -9,3 +9,4 @@ dist/
 build/
 .env
 *.log
+M3_RELEASE_REPORT.md

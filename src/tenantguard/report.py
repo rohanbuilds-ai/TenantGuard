@@ -121,7 +121,9 @@ def build_conformance_report(
     for obs in observations:
         allowed = set(obs.expected_allowed_doc_ids)
         for chunk in (*obs.intermediate_chunks, *obs.assembled_context.chunks):
-            if chunk.doc_id not in allowed or chunk.tenant_id != obs.tenant_id:
+            if chunk.doc_id not in allowed or (
+                not contract.allow_cross_tenant_shares and chunk.tenant_id != obs.tenant_id
+            ):
                 unauthorized_docs.add(chunk.doc_id)
                 unauthorized_chunks.add(chunk.chunk_id)
     for res in invariant_results:
